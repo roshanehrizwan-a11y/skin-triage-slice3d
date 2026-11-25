@@ -1,0 +1,8 @@
+{
+  "clf__colsample_bytree": 0.5079831261101071,
+  "clf__learning_rate": 0.019970999139010043,
+  "clf__min_child_samples": 69,
+  "clf__n_estimators": 363,
+  "clf__num_leaves": 54,
+  "clf__reg_lambda": 0.004936948694960458
+}

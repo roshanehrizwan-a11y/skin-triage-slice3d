@@ -36,21 +36,26 @@ def pauc_above_tpr(y_true, y_score, min_tpr=0.80):
     return auc(fpr, tpr)
 
 
-def cv_evaluate(make_model, dev, features, n_splits=5):
-    """5-fold CV split by patient. Returns a DataFrame with one row per fold."""
+def cv_evaluate(make_model, dev, features, n_splits=5, pass_groups=False):
     X, y, groups = dev[features], dev["target"], dev["patient_id"]
     cv = StratifiedGroupKFold(n_splits=n_splits, shuffle=True, random_state=SEED)
     rows = []
     for fold, (tr, va) in enumerate(cv.split(X, y, groups), start=1):
-        model = make_model()                       # fresh, untrained model each fold
-        model.fit(X.iloc[tr], y.iloc[tr])
+        model = make_model()
+        if pass_groups:
+            model.fit(X.iloc[tr], y.iloc[tr], groups=groups.iloc[tr])
+        else:
+            model.fit(X.iloc[tr], y.iloc[tr])
         score = model.predict_proba(X.iloc[va])[:, 1]
         pred = model.predict(X.iloc[va])
-        rows.append({"fold": fold,
-                     "pAUC": pauc_above_tpr(y.iloc[va], score),
-                     "ROC_AUC": roc_auc_score(y.iloc[va], score),
-                     "PR_AUC": average_precision_score(y.iloc[va], score),
-                     "F1": f1_score(y.iloc[va], pred, zero_division=0)})
+        row = {"fold": fold,
+               "pAUC": pauc_above_tpr(y.iloc[va], score),
+               "ROC_AUC": roc_auc_score(y.iloc[va], score),
+               "PR_AUC": average_precision_score(y.iloc[va], score),
+               "F1": f1_score(y.iloc[va], pred, zero_division=0)}
+        if hasattr(model, "best_params_"):
+            row["best_params"] = str(model.best_params_)
+        rows.append(row)
     return pd.DataFrame(rows)
 
 
