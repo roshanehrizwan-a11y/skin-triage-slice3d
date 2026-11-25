@@ -1,0 +1,6 @@
+{
+  "clf__max_depth": null,
+  "clf__max_features": "sqrt",
+  "clf__min_samples_leaf": 17,
+  "clf__n_estimators": 258
+}

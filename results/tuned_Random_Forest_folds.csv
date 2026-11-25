@@ -1,0 +1,6 @@
+fold,pAUC,ROC_AUC,PR_AUC,F1,best_params
+1,0.16309410242672137,0.9536217869137383,0.3898340190210315,0.3883495145631068,"{'clf__max_depth': 20, 'clf__max_features': 'sqrt', 'clf__min_samples_leaf': 7, 'clf__n_estimators': 321}"
+2,0.16049334601850046,0.9447943054297865,0.2391287199727013,0.24858757062146894,"{'clf__max_depth': None, 'clf__max_features': 'sqrt', 'clf__min_samples_leaf': 17, 'clf__n_estimators': 258}"
+3,0.13294360408718686,0.919101189068386,0.4100760465028777,0.4411764705882353,"{'clf__max_depth': None, 'clf__max_features': 'sqrt', 'clf__min_samples_leaf': 17, 'clf__n_estimators': 258}"
+4,0.15585427499718268,0.9440604021443405,0.26500376109564144,0.2545454545454545,"{'clf__max_depth': 12, 'clf__max_features': 'sqrt', 'clf__min_samples_leaf': 15, 'clf__n_estimators': 306}"
+5,0.11759368008948543,0.8991191275167785,0.16048801273882662,0.224,"{'clf__max_depth': 8, 'clf__max_features': 'sqrt', 'clf__min_samples_leaf': 1, 'clf__n_estimators': 221}"
