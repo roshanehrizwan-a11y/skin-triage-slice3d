@@ -123,7 +123,9 @@ for name, m in models.items():
         ci = boot_ci(s)
         row.update({"pAUC 95% CI": ci["pAUC"], "ROC_AUC 95% CI": ci["ROC_AUC"], "PR_AUC 95% CI": ci["PR_AUC"]})
     rows.append(row)
-
+np.savez("results/test_scores_all.npz",
+         names=np.array(list(scores.keys())),
+         scores=np.vstack(list(scores.values())))
 table = pd.DataFrame(rows)
 table.to_csv("results/test_results.csv", index=False)
 print("\nTEST SET RESULTS")

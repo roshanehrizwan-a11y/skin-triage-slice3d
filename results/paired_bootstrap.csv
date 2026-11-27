@@ -1,0 +1,10 @@
+Model A,Reference,Metric,A minus ref,95% CI,Clearly different
+Random forest,LightGBM (metadata),pAUC,0.0024,"[-0.011, 0.016]",no
+Random forest,LightGBM (metadata),ROC_AUC,0.0002,"[-0.013, 0.014]",no
+Random forest,LightGBM (metadata),PR_AUC,-0.021,"[-0.065, 0.010]",no
+Logistic regression,LightGBM (metadata),pAUC,-0.0259,"[-0.061, 0.003]",no
+Logistic regression,LightGBM (metadata),ROC_AUC,-0.0426,"[-0.086, -0.011]",yes
+Logistic regression,LightGBM (metadata),PR_AUC,-0.0812,"[-0.165, -0.025]",yes
+LightGBM (metadata + embeddings),LightGBM (metadata),pAUC,-0.0019,"[-0.013, 0.009]",no
+LightGBM (metadata + embeddings),LightGBM (metadata),ROC_AUC,-0.0029,"[-0.015, 0.008]",no
+LightGBM (metadata + embeddings),LightGBM (metadata),PR_AUC,-0.0164,"[-0.055, 0.007]",no
