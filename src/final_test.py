@@ -119,9 +119,8 @@ for name, m in models.items():
            "ROC_AUC": round(roc_auc_score(y_test, s), 4),
            "PR_AUC": round(average_precision_score(y_test, s), 4),
            "F1 (0.5 cutoff)": round(f1_score(y_test, m.predict(X_test), zero_division=0), 4)}
-    if name != "Majority baseline":
-        ci = boot_ci(s)
-        row.update({"pAUC 95% CI": ci["pAUC"], "ROC_AUC 95% CI": ci["ROC_AUC"], "PR_AUC 95% CI": ci["PR_AUC"]})
+    ci = boot_ci(s)
+    row.update({"pAUC 95% CI": ci["pAUC"], "ROC_AUC 95% CI": ci["ROC_AUC"], "PR_AUC 95% CI": ci["PR_AUC"]})
     rows.append(row)
 np.savez("results/test_scores_all.npz",
          names=np.array(list(scores.keys())),
