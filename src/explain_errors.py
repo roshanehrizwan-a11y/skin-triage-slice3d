@@ -54,6 +54,8 @@ print(f"Benign lesions flagged (false alarm rate): {(ben.oof_score >= thr).mean(
 
 cols = ["age_approx", "clin_size_long_diam_mm", "tbp_lv_areaMM2",
         "tbp_lv_nevi_confidence", "tbp_lv_norm_color", "tbp_lv_norm_border"]
+extra = ["tbp_lv_H", "tbp_lv_deltaB", "tbp_lv_minorAxisMM", "tbp_lv_radial_color_std_max"]
+cols = cols + extra
 print("\nMedian feature values:")
 print(pd.DataFrame({"missed": missed[cols].median(), "caught": caught[cols].median(),
                     "all benign": ben[cols].median()}).round(2).to_string())
@@ -66,6 +68,7 @@ missed = missed.assign(share_benign_scoring_higher=
                        1 - np.searchsorted(b_sorted, missed.oof_score.values) / len(b_sorted))
 keep = ["isic_id", "oof_score", "share_benign_scoring_higher", "age_approx", "sex",
         "anatom_site_general", "clin_size_long_diam_mm", "tbp_lv_nevi_confidence"]
+keep = keep + extra
 missed[keep].to_csv("results/missed_malignant.csv", index=False)       # no patient IDs
 print("\nTen most confidently missed malignant lesions:")
 print(missed[keep].head(10).round(3).to_string(index=False))
